@@ -240,6 +240,17 @@ details ol, details ul { padding-inline-start: 22px; display: grid; gap: 4px; ma
 .token-help,.token-guide-callout{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft);margin-block:14px}.token-help p{max-width:70ch}.token-help .btn{margin:4px}
 
 .panel{display:flex;flex-direction:column;max-height:calc(100dvh - 80px)}.phead{flex:none}.pbody{min-height:0;overflow:auto;overscroll-behavior:contain}@media(max-width:600px){.panel{max-height:calc(100dvh - 32px)}.pbody{padding:14px}}
+
+/* NVIDIA availability cards: logical properties support RTL. */
+.nvidia-section{margin-block:32px;padding:clamp(16px,3vw,28px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,var(--accent-soft),var(--surface));text-align:start}
+.nvidia-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.nvidia-heading h2{margin:4px 0;font-size:clamp(24px,4vw,34px)}
+.nvidia-eyebrow{font-size:12px;color:var(--muted);margin:0}
+.nvidia-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-block-start:20px}
+.nvidia-card{min-width:0;background:var(--surface);padding:20px;border:1px solid var(--line);border-radius:16px}
+.nvidia-card h3{font-size:20px;line-height:1.4;overflow-wrap:anywhere;text-align:start}
+.nvidia-card p{color:var(--muted)}
+@media(max-width:600px){.nvidia-grid{grid-template-columns:1fr}.nvidia-card{padding:16px}}
 </style>
 <style id="design-v2">
 /* Load after the existing site CSS. The theme button uses data-theme="dark". */
@@ -439,9 +450,9 @@ var SUB = [
   { id: "gemini", name: "Google AI Pro", maker: "Google", tag: "Built into Google services", month: 19.99, year: 199.99, cats: ["Search", "Images"],
     good: ["Works with Gmail, Docs and Drive", "Long context", "Fresh search results", "Images and video", "Cloud storage included"],
     less: ["Some features depend on your region"] },
-  { id: "geminiplus", name: "Google AI Plus", maker: "Google", tag: "Google’s low-cost plan", month: 4.99, cats: ["Search", "Budget"],
-    good: ["Low price: $4.99 a month", "An entry point to Gemini"],
-    less: ["Fewer features than AI Pro", "Price taken from a comparison site"] },
+  { id: "geminiplus", name: "Google AI Plus", maker: "Google", tag: "Google’s low-cost plan", month: 7.99, cats: ["Search", "Budget"],
+    good: ["US reference price: $7.99 a month", "An entry point to Gemini"],
+    less: ["Fewer features than AI Pro", "Local prices vary; verify at checkout"] },
   { id: "grok", name: "SuperGrok", maker: "xAI", tag: "Live data from X", month: 30, cats: ["Search", "Images"],
     good: ["Access to posts and news on X", "Real-time search", "Image generation"],
     less: ["Higher price", "No official annual price"] },
@@ -463,7 +474,7 @@ var SUB = [
   { id: "ghcopilot", name: "GitHub Copilot Pro", maker: "GitHub", tag: "Coding help inside your editor", month: 10, cats: ["Coding"],
     good: ["Completes code as you type", "Chat in VS Code and on GitHub", "Choice between several models", "Code review"],
     less: ["Not for general chat", "Chat and agent use count against credits"] },
-  { id: "suno", name: "Suno Pro", maker: "Suno", tag: "Full songs from text", month: 8, cats: ["Voice & music"],
+  { id: "suno", name: "Suno Pro", maker: "Suno", tag: "Full songs from text", month: 10, year: 96, cats: ["Voice & music"],
     good: ["A sung song from one sentence", "Many musical styles", "Song downloads"],
     less: ["Less control over arrangement", "The number of songs is capped by credits"] },
   { id: "elevenlabs", name: "ElevenLabs Starter", maker: "ElevenLabs", tag: "Speech and synthetic voice", month: 6, cats: ["Voice & music"], aff: "https://try.elevenlabs.io/8s3zrrpk8e3h",
@@ -498,6 +509,67 @@ var API_MODELS = [
   { name: "Mistral Small 4", vendor: "Mistral", input: 0.15, output: 0.6, url: "https://docs.mistral.ai/inference/pricing", cats: ["Budget"], facts: ["Output costs 4x input"], less: ["Smaller than Large 4"] }
 ];
 
+/* Append only: saved comparisons use api0…api16. */
+API_MODELS.push.apply(API_MODELS, [
+  {
+    "name": "GPT-6.2 Astra",
+    "vendor": "OpenAI",
+    "input": 8,
+    "output": 40,
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "cats": [
+      "Writing",
+      "Coding"
+    ],
+    "checked": "2026-12-09",
+    "note": "Standard, short-context pricing",
+    "facts": [
+      "Cached input: $0.40 per million"
+    ],
+    "less": [
+      "Long-context and faster processing tiers may cost more"
+    ]
+  },
+  {
+    "name": "GPT-6.2 Sol",
+    "vendor": "OpenAI",
+    "input": 2,
+    "output": 10,
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "cats": [
+      "Writing",
+      "Coding",
+      "Budget"
+    ],
+    "checked": "2026-12-09",
+    "note": "Standard, short-context pricing",
+    "facts": [
+      "Cached input: $0.10 per million"
+    ],
+    "less": [
+      "Long-context and faster processing tiers may cost more"
+    ]
+  },
+  {
+    "name": "Claude Fable 5.2",
+    "vendor": "Anthropic",
+    "input": 8,
+    "output": 40,
+    "url": "https://claude.com/pricing",
+    "cats": [
+      "Writing",
+      "Coding"
+    ],
+    "checked": "2026-12-09",
+    "facts": [
+      "Cached input: $0.20 per million"
+    ],
+    "less": [
+      "Cache writes and tools can add charges"
+    ]
+  }
+]);
+
 var MODELS = SUB.concat(API_MODELS.map(function (a, i) {
   return { id: "api" + i, name: a.name + " (API)", maker: a.vendor, tag: "Priced per token", month: null, api: a,
     cats: ["API"].concat(a.cats),
@@ -524,19 +596,26 @@ var PLAN_INFO = {
   meta: { src: "https://www.meta.ai", st: "old", bill: "Free", lim: "Tied to a Meta account" },
   qwen: { src: "https://chat.qwen.ai", st: "old", bill: "Free", lim: "Servers outside your region" }
 };
+PLAN_INFO.geminiplus = {src:"https://blog.google/products-and-platforms/products/google-one/google-ai-plus-availability/",st:"ok",checked:"2026-12-09",bill:"US reference: $7.99 monthly",lim:"Official US launch price; local prices and checkout offers vary"};
+PLAN_INFO.suno = {src:"https://suno.com/home",st:"ok",checked:"2026-12-09",bill:"$10 billed monthly, or $96 billed yearly ($8 per month equivalent)",lim:"2,500 credits monthly; download limits apply"};
+PLAN_INFO.chatgpt.checked="2026-12-09";
+PLAN_INFO.chatgpt.src="https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus";
+PLAN_INFO.claude.checked="2026-12-09";
+PLAN_INFO.claudemax.checked="2026-12-09";
+PLAN_INFO.claudemax.lim="5x Pro usage; $100 monthly API credits under separate Platform terms";
 var ST_LABEL = { ok: "Official page, checked Nov 13, 2026", old: "Official page, checked Nov 4 and 7, 2026 (not re-checked)", sec: "Comparison site, not the official page" };
 function trustBlock(m) {
-  var rows, st, src;
+  var rows, st, src, checked = m.api ? m.api.checked : (PLAN_INFO[m.id] || {}).checked;
   if (m.api) {
-    st = "old"; src = m.api.url;
+    st = checked ? "ok" : "old"; src = m.api.url;
     rows = [["Type", "API: you pay per token that your own code or app uses. This is separate from any chat subscription."], ["Billing", "Pay as you go, per million tokens"], ["Limits", m.api.less[0] + (m.api.note ? ". " + m.api.note : "")]];
   } else {
     var pi = PLAN_INFO[m.id]; if (!pi) return ""; st = pi.st; src = pi.src;
-    rows = [["Type", "Subscription: a fixed monthly fee for the chat app. It does not include API usage."], ["Billing", pi.bill], ["Limits", pi.lim]];
+    rows = [["Type", "Subscription: a fixed monthly fee for the app. API access has separate terms; some plans include API credits."], ["Billing", pi.bill], ["Limits", pi.lim]];
   }
   return '<div class="trust"><h3>Where this price comes from</h3><dl>' +
     '<dt>Source</dt><dd><a href="' + esc(src) + '" target="_blank" rel="noopener">' + esc(src.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + '</a></dd>' +
-    '<dt>Status</dt><dd><span class="st st-' + st + '">' + ST_LABEL[st] + '</span></dd>' +
+    '<dt>Status</dt><dd><span class="st st-' + st + '">' + (checked ? checkedPriceLabel(checked) : ST_LABEL[st]) + '</span></dd>' +
     rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl></div>";
 }
 var FILTERS = ["All", "Writing", "Coding", "Search", "Images", "Voice & music", "Office", "Budget", "API"];
@@ -692,6 +771,20 @@ function marquee() {
   var half = Math.ceil(names.length / 2);
   return '<div class="marq" aria-label="Companies compared on this site: ' + esc(names.join(", ")) + '">' + row(names.slice(0, half), false) + row(names.slice(half), true) + "</div>";
 }
+
+function updateCopy(en,he,ar){return LANG==="he"?he:LANG==="ar"?ar:en;}
+function priceReviewNotice(){return '<p class="note">'+updateCopy("Updated December 9, 2026: new GPT-6.2 and Fable 5.2 rates, Google AI Plus US reference price, and Suno billing. Other entries retain their earlier review dates. Check each model’s source and status before purchasing.","עדכון 9 בדצמבר 2026: נוספו תעריפי GPT-6.2 ו־Fable 5.2, תוקן מחיר הייחוס האמריקאי של Google AI Plus והובהר החיוב של Suno. לשאר הרשומות תאריכי הבדיקה הקודמים שלהן. בדקו מקור ותאריך לפני רכישה.","تحديث 9 ديسمبر 2026: أسعار GPT-6.2 وFable 5.2 الجديدة، وسعر Google AI Plus المرجعي الأمريكي وفوترة Suno. تحتفظ بقية السجلات بتواريخ المراجعة السابقة. تحقق من المصدر والتاريخ قبل الشراء.")+'</p>';}
+function checkedPriceLabel(date){return updateCopy("Official source checked: ","מקור רשמי נבדק: ","تم التحقق من المصدر الرسمي: ")+date;}
+function nvidiaHome(){
+ var names=["Nemotron 3.5 Super VL 120B A12B","Nemotron 3.5 Lightning 30B A3B"];
+ var slugs=["nemotron-3.5-super-vl-120b-a12b","nemotron-3.5-lightning-30b-a3b"];
+ var descriptions=[
+  updateCopy("Early-access model for reasoning, coding and multimodal agents.","מודל בגישה מוקדמת לחשיבה, קוד וסוכנים שמשלבים טקסט ותמונה.","نموذج وصول مبكر للاستدلال والبرمجة والوكلاء متعددي الوسائط."),
+  updateCopy("A 30B mixture-of-experts model for specialized agent tasks.","מודל של 30 מיליארד פרמטרים למשימות של סוכנים ייעודיים.","نموذج خبراء بحجم 30 مليار معلمة لمهام الوكلاء المتخصصة.")
+ ];
+ return '<section class="nvidia-section" aria-labelledby="nvidia-title"><div class="nvidia-heading"><div><p class="nvidia-eyebrow">NVIDIA · '+checkedPriceLabel("2026-12-09")+'</p><h2 id="nvidia-title">NVIDIA Nemotron</h2></div><a href="models/nvidia-nemotron.html">'+updateCopy("Availability and costs","זמינות ועלויות","التوفر والتكاليف")+' ↗</a></div><p>'+updateCopy("Free development endpoints are available through NVIDIA. Production costs depend on your hosting provider or GPU infrastructure; these models have no fixed rate in this calculator.","NVIDIA מציעה נקודות גישה חינמיות לפיתוח. עלות שימוש בייצור תלויה בספק האירוח או בתשתית ה־GPU שלכם; לכן המודלים האלה אינם מוצגים במחשבון במחיר קבוע.","توفر NVIDIA واجهات مجانية للتطوير. تعتمد تكلفة الإنتاج على مزود الاستضافة أو البنية التحتية للمعالجات الرسومية، لذلك لا نضع سعرا ثابتا لها في الحاسبة.")+'</p><div class="nvidia-grid">'+names.map(function(n,i){return '<article class="nvidia-card"><h3 dir="ltr">'+n+'</h3><p>'+descriptions[i]+'</p><a class="btn alt" href="https://build.nvidia.com/nvidia/'+slugs[i]+'" target="_blank" rel="noopener">'+updateCopy("Try on NVIDIA","התנסות ב־NVIDIA","جرّب على NVIDIA")+' ↗</a></article>';}).join("")+'</div></section>';
+}
+
 function home() {
   var chips = FILTERS.map(function (f) {
     var label = f === "Budget" ? "Budget and free" : f === "API" ? "API (per token)" : f;
@@ -703,7 +796,7 @@ function home() {
     '<button class="tokbtn" id="tokbtn" type="button">' + COIN + 'Tokens</button></div>' +
     '<p class="token-guide-callout"><button class="btn alt" data-open="tokenGuide">' + tokenHelpText(4) + '</button></p>' +
     '<div class="chips" role="group" aria-label="Filter by use">' + chips + '</div>' +
-    '<div class="grid" id="grid"></div><div id="detail-slot"></div>' + adBox() +
+    '<div class="grid" id="grid"></div><div id="detail-slot"></div>' + nvidiaHome() + adBox() +
     '<p class="note">Disclosure: some links on this site are affiliate links. If you buy through them, I may earn a commission. Prices and descriptions are not set by that.</p>';
 }
 var RECS = [
@@ -769,8 +862,8 @@ app.addEventListener("input", function (e) { if (e.target.id === "q") { query = 
 
 /* ---------- prices window ---------- */
 function pricesWin() {
-  return '<div class="seg" role="group" aria-label="Price type"><button type="button" data-tab="sub" aria-pressed="true">Subscriptions</button><button type="button" data-tab="api" aria-pressed="false">API (per token)</button></div> <span class="stamp">Checked Nov 4 to 13, 2026</span>' +
-    '<p class="note" style="margin-top:12px"><b>Subscription or API?</b> A subscription is a fixed monthly fee for using the company\u2019s own app, such as ChatGPT or Claude, by hand. The API is billed per token and is meant for programs you or a developer write. One does not include the other: a chat subscription gives no API credit, and API spending gives no chat app.</p><div id="prc"></div>';
+  return priceReviewNotice() + '<div class="seg" role="group" aria-label="Price type"><button type="button" data-tab="sub" aria-pressed="true">Subscriptions</button><button type="button" data-tab="api" aria-pressed="false">API (per token)</button></div> <span class="stamp">Price dates vary by model</span>' +
+    '<p class="note" style="margin-top:12px"><b>Subscription or API?</b> A subscription is a fixed monthly fee for using the company\u2019s own app, such as ChatGPT or Claude, by hand. The API is billed per token and is meant for programs you or a developer write. API access has separate terms. Some chat plans include API credits; check the specific plan.</p><div id="prc"></div>';
 }
 function bindPrices(root) {
   paintPrices(root);
@@ -786,7 +879,7 @@ function paintPrices(root) {
   var box = root.querySelector("#prc");
   if (pr.tab === "api") {
     box.innerHTML = '<div class="tbl"><table><thead><tr><th>Model</th><th>Input per 1M</th><th>Output per 1M</th><th>Note</th></tr></thead><tbody>' +
-      API_MODELS.map(function (a) { return "<tr><td><b>" + esc(a.name) + "</b><br><span style='color:var(--muted);font-size:14px'>" + esc(a.vendor) + "</span></td><td>$" + a.input + "</td><td>$" + a.output + "</td><td>" + esc(a.note || "") + "</td></tr>"; }).join("") +
+      API_MODELS.map(function (a) { return "<tr><td><b>" + esc(a.name) + "</b><br><span style='color:var(--muted);font-size:14px'>" + esc(a.vendor) + "</span></td><td>$" + a.input + "</td><td>$" + a.output + "</td><td>" + esc(a.note || "") + "<br><small>" + esc(a.checked ? checkedPriceLabel(a.checked) : updateCopy("Earlier review: November 2026","בדיקה קודמת: נובמבר 2026","مراجعة سابقة: نوفمبر 2026")) + "</small></td></tr>"; }).join("") +
       '</tbody></table></div><p class="note">Prices in US dollars per million tokens, from the official pricing pages of <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Anthropic</a>, <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI</a>, <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Google</a>, <a href="https://docs.x.ai/developers/pricing" target="_blank" rel="noopener">xAI</a>, <a href="https://api-docs.deepseek.com/quick_start/pricing/" target="_blank" rel="noopener">DeepSeek</a> and <a href="https://docs.mistral.ai/inference/pricing" target="_blank" rel="noopener">Mistral</a>. To estimate a bill from a token count, open Tokens on the home page.</p>';
     return;
   }
@@ -795,7 +888,7 @@ function paintPrices(root) {
   box.innerHTML = '<div class="tools"><div class="seg" role="group" aria-label="Period">' + seg + "</div>" + custom +
     '<label class="field">Sort <select id="sort"><option value="default">List order</option><option value="asc">Cheapest first</option><option value="desc">Most expensive first</option></select></label></div>' +
     '<div class="rows" id="rows"></div>' +
-    '<p class="note">The monthly price is the official subscription price. These companies do not sell day or week plans, so the daily, weekly and custom-day figures are calculated from the monthly price. Third-party sites that sell day or week access charge their own prices and have no link to the companies. An official annual price exists for Claude Pro, Google AI Pro, Microsoft 365 Premium, Perplexity Pro and Midjourney Basic; for the others the annual figure is 12 months of the monthly price. On Nov 13, 2026 I checked the official pages for ChatGPT Plus, Claude Pro and Max, Google AI Pro, Le Chat Pro, GitHub Copilot Pro, Suno Pro and ElevenLabs. The prices for ChatGPT Go and Google AI Plus come from comparison sites, because I could not find them on the official page. DeepSeek, Meta AI and Qwen are free for basic use. ElevenLabs charges $1 for the first month, then $6. This site does not update automatically, so check the official site before you buy.</p>';
+    '<p class="note">All prices are in USD before tax; country and checkout offers can differ. Daily and weekly amounts are estimates, not plans sold by the provider. Annual totals use an annual plan when listed; otherwise they equal twelve monthly payments. Suno Pro is $10 monthly or $96 annually ($8 monthly equivalent). Google AI Plus uses Google’s published US reference price of $7.99. Check the source and review date in each model’s details. This site does not update automatically.</p>';
   box.querySelector("#sort").value = pr.sort;
   paintRows(root);
 }
@@ -888,7 +981,7 @@ function bindTokenGuide(root){root.querySelector('[data-example]').addEventListe
 function tokensWin() {
   var starsHtml = "";
   for (var i = 0; i < 16; i++) starsHtml += '<i style="left:' + (4 + (i * 6.1) % 92) + '%;top:' + (22 + ((i * 37) % 56)) + '%">' + (i % 3 ? "·" : "✦") + "</i>";
-  return '<p style="margin:0;color:var(--muted)">Drag the token or type a number. The cost is calculated for each model from its official API price.</p>' +
+  return priceReviewNotice() + '<p style="margin:0;color:var(--muted)">Drag the token or type a number. The cost is calculated for each model from its official API price.</p>' +
     '<div class="rail" id="rail"><div class="track"><div class="fill" id="fill"></div><div class="stars">' + starsHtml + '</div></div>' +
     '<input id="tkRange" type="range" min="0" max="1000" step="1" aria-label="Number of tokens"><div class="thumb" id="thumb">' + thumbSvg() + '</div></div>' +
     '<div class="ends"><span>' + tkShort(TK_MIN) + '</span><span>' + tkShort(TK_MAX) + '</span></div>' +
@@ -898,7 +991,7 @@ function tokensWin() {
     '<label style="font-weight:400"><span><input type="checkbox" id="tkPeak"> DeepSeek peak-hour rate</span></label></div>' +
     '<div id="tkHint" class="note" style="margin-top:6px">You can type 1,000,000, 500k or 2m. The slider covers 100K to 10M. The field accepts up to one billion.</div>' +
     '<section class="token-help"><h3>' + tokenHelpText(6) + '</h3><p>' + tokenHelpText(2) + '</p><button class="btn alt" type="button" data-example>' + tokenHelpText(3) + '</button><button class="btn alt" type="button" data-token-guide>' + tokenHelpText(4) + '</button></section><div class="tbl" id="tkRes"></div>' +
-    '<p class="note">This is an estimate at standard token rates, without cache or Batch discounts and without tool or search charges. When a single request is longer than the threshold shown next to a model, the real price is higher. Prices come from the official pricing pages, checked on Nov 6 and 7, 2026.</p>';
+    '<p class="note">This is an estimate at standard token rates, without cache or Batch discounts and without tool or search charges. When a single request is longer than the threshold shown next to a model, the real price is higher. Review dates vary by model; the newest entries were checked on December 9, 2026. Older entries have not all been reverified.</p>';
 }
 function bindTokens(root) {
  root.querySelector("[data-example]").addEventListener("click",function(){tk.tokens=100000;tk.share=80;root.querySelector("#tkShare").value="80";root.querySelector("#tkText").value="100,000";root.querySelector("#tkRange").value=tkToT(tk.tokens);paintTokens(root);});
@@ -1244,7 +1337,7 @@ function openSharedComparison() {
 window.addEventListener('hashchange', openSharedComparison);
 openSharedComparison();
 </script>
-<nav class="more wrap" aria-label="Model pages"><p><a href="models/ai-token-cost-guide.html">AI cost per million tokens: calculation and worked example</a></p><h2>Price pages</h2><p><a href="models/chatgpt-plus-vs-claude-pro.html">ChatGPT Plus vs Claude Pro: prices, tools and limits</a></p><p><a href="models/chatgpt-go.html">ChatGPT Go</a> · <a href="models/chatgpt-plus.html">ChatGPT Plus</a> · <a href="models/claude-pro.html">Claude Pro</a> · <a href="models/claude-max.html">Claude Max</a> · <a href="models/google-ai-pro.html">Google AI Pro</a> · <a href="models/google-ai-plus.html">Google AI Plus</a> · <a href="models/supergrok.html">SuperGrok</a> · <a href="models/perplexity-pro.html">Perplexity Pro</a> · <a href="models/microsoft-365-premium.html">Microsoft 365 Premium</a> · <a href="models/le-chat-pro.html">Le Chat Pro</a> · <a href="models/deepseek.html">DeepSeek</a> · <a href="models/midjourney-basic.html">Midjourney Basic</a> · <a href="models/github-copilot-pro.html">GitHub Copilot Pro</a> · <a href="models/suno-pro.html">Suno Pro</a> · <a href="models/elevenlabs-starter.html">ElevenLabs Starter</a> · <a href="models/meta-ai.html">Meta AI</a> · <a href="models/qwen-chat.html">Qwen Chat</a> · <a href="models/claude-fable-5-1.html">Claude Fable 5.1</a> · <a href="models/claude-opus-5-5.html">Claude Opus 5.5</a> · <a href="models/claude-sonnet-5-5.html">Claude Sonnet 5.5</a> · <a href="models/claude-haiku-5-5.html">Claude Haiku 5.5</a> · <a href="models/gpt-5-5.html">GPT-5.5</a> · <a href="models/gpt-5-4.html">GPT-5.4</a> · <a href="models/gpt-5-4-mini.html">GPT-5.4 Mini</a> · <a href="models/gemini-3-1-pro.html">Gemini 3.1 Pro</a> · <a href="models/gemini-3-5-flash.html">Gemini 3.5 Flash</a> · <a href="models/gemini-3-1-flash-lite.html">Gemini 3.1 Flash-Lite</a> · <a href="models/grok-4-7.html">Grok 4.7</a> · <a href="models/grok-4-6.html">Grok 4.6</a> · <a href="models/grok-4-3.html">Grok 4.3</a> · <a href="models/deepseek-v4-1-flash.html">DeepSeek V4.1 Flash</a> · <a href="models/deepseek-v4-pro.html">DeepSeek V4 Pro</a> · <a href="models/mistral-large-4.html">Mistral Large 4</a> · <a href="models/mistral-small-4.html">Mistral Small 4</a></p></nav>
+<nav class="more wrap" aria-label="Model pages"><p><a href="models/ai-token-cost-guide.html">AI cost per million tokens: calculation and worked example</a></p><h2>Price pages</h2><p><a href="models/nvidia-nemotron.html">NVIDIA Nemotron: availability and costs</a> · <a href="models/gpt-6-2-astra.html">GPT-6.2 Astra</a> · <a href="models/gpt-6-2-sol.html">GPT-6.2 Sol</a> · <a href="models/claude-fable-5-2.html">Claude Fable 5.2</a></p><p><a href="models/chatgpt-plus-vs-claude-pro.html">ChatGPT Plus vs Claude Pro: prices, tools and limits</a></p><p><a href="models/chatgpt-go.html">ChatGPT Go</a> · <a href="models/chatgpt-plus.html">ChatGPT Plus</a> · <a href="models/claude-pro.html">Claude Pro</a> · <a href="models/claude-max.html">Claude Max</a> · <a href="models/google-ai-pro.html">Google AI Pro</a> · <a href="models/google-ai-plus.html">Google AI Plus</a> · <a href="models/supergrok.html">SuperGrok</a> · <a href="models/perplexity-pro.html">Perplexity Pro</a> · <a href="models/microsoft-365-premium.html">Microsoft 365 Premium</a> · <a href="models/le-chat-pro.html">Le Chat Pro</a> · <a href="models/deepseek.html">DeepSeek</a> · <a href="models/midjourney-basic.html">Midjourney Basic</a> · <a href="models/github-copilot-pro.html">GitHub Copilot Pro</a> · <a href="models/suno-pro.html">Suno Pro</a> · <a href="models/elevenlabs-starter.html">ElevenLabs Starter</a> · <a href="models/meta-ai.html">Meta AI</a> · <a href="models/qwen-chat.html">Qwen Chat</a> · <a href="models/claude-fable-5-1.html">Claude Fable 5.1</a> · <a href="models/claude-opus-5-5.html">Claude Opus 5.5</a> · <a href="models/claude-sonnet-5-5.html">Claude Sonnet 5.5</a> · <a href="models/claude-haiku-5-5.html">Claude Haiku 5.5</a> · <a href="models/gpt-5-5.html">GPT-5.5</a> · <a href="models/gpt-5-4.html">GPT-5.4</a> · <a href="models/gpt-5-4-mini.html">GPT-5.4 Mini</a> · <a href="models/gemini-3-1-pro.html">Gemini 3.1 Pro</a> · <a href="models/gemini-3-5-flash.html">Gemini 3.5 Flash</a> · <a href="models/gemini-3-1-flash-lite.html">Gemini 3.1 Flash-Lite</a> · <a href="models/grok-4-7.html">Grok 4.7</a> · <a href="models/grok-4-6.html">Grok 4.6</a> · <a href="models/grok-4-3.html">Grok 4.3</a> · <a href="models/deepseek-v4-1-flash.html">DeepSeek V4.1 Flash</a> · <a href="models/deepseek-v4-pro.html">DeepSeek V4 Pro</a> · <a href="models/mistral-large-4.html">Mistral Large 4</a> · <a href="models/mistral-small-4.html">Mistral Small 4</a></p></nav>
 <script>
 function trackAff(e) {
   var a = e.target.closest && e.target.closest('a[rel~="sponsored"]');
